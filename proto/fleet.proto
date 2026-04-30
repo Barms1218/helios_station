@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package fleet;
+
+option go_package = "github.com/Barms1218/helios_station/internal/fleet";
+
+message ShipInfo {
+  string ship_id = 1;
+  string ship_name = 2;
+}
+
+message DockingRequest {
+  string ship_id = 1;
+  string ship_name = 2;
+  Position position = 3;
+  Velocity velocity = 4;
+}
+
+message Velocity {
+  int32 x_vel = 1;
+  int32 y_vel = 2;
+}
+
+message Position {
+  int32 x_pos = 1;
+  int32 y_pos = 2;
+}
+
+message DockingResponse {
+  bool approved = 1;
+  string message = 2;
+  string bay_id = 3;
+}
+
+message TelemetryReport {
+  string ship_id = 1;
+  float fuel_level = 2;
+  float hull_integrity = 3;
+  float radius = 4;
+  Position position = 5;
+  Velocity velocity = 6;
+}
+
+message CourseCorrection {
+  string ship_id = 1;
+  Velocity velocity  = 2;
+}
+
+service FleetControl {
+  rpc RequestDocking(ShipInfo) returns (DockingResponse);
+
+  rpc StreamTelemetry(stream TelemetryReport) returns (stream CourseCorrection);
+}
